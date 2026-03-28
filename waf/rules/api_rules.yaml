@@ -1,0 +1,58 @@
+{
+  "rules": [
+    {
+      "id": "API-001",
+      "description": "Sensitive API route accessed without authorization header.",
+      "severity": "high",
+      "weight": 40,
+      "default_action": "CHALLENGE",
+      "methods": ["GET", "POST"],
+      "match": {
+        "paths": ["/api/profile", "/api/orders", "/api/update-email"],
+        "require_auth": true
+      }
+    },
+    {
+      "id": "API-002",
+      "description": "Unsafe HTTP method attempted on read-only API endpoint.",
+      "severity": "high",
+      "weight": 45,
+      "default_action": "BLOCK",
+      "methods": ["POST", "PUT", "PATCH", "DELETE"],
+      "match": {
+        "method_not_allowed": {
+          "/api/orders": ["POST", "PUT", "PATCH", "DELETE"],
+          "/api/profile": ["POST", "PUT", "PATCH", "DELETE"]
+        }
+      }
+    },
+    {
+      "id": "API-003",
+      "description": "Potential object ID manipulation via out-of-range order_id.",
+      "severity": "medium",
+      "weight": 30,
+      "default_action": "CHALLENGE",
+      "methods": ["GET"],
+      "match": {
+        "paths": ["/api/orders"],
+        "numeric_param": "order_id",
+        "min_allowed": 1,
+        "max_allowed": 9999
+      }
+    },
+    {
+      "id": "API-004",
+      "description": "Potential profile enumeration via out-of-range user_id query.",
+      "severity": "medium",
+      "weight": 25,
+      "default_action": "LOG_ONLY",
+      "methods": ["GET"],
+      "match": {
+        "paths": ["/api/profile"],
+        "numeric_param": "user_id",
+        "min_allowed": 1,
+        "max_allowed": 5000
+      }
+    }
+  ]
+}

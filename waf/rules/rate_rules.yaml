@@ -1,0 +1,44 @@
+{
+  "rules": [
+    {
+      "id": "RATE-001",
+      "description": "Repeated login attempts from same client.",
+      "severity": "high",
+      "weight": 35,
+      "default_action": "CHALLENGE",
+      "match": {
+        "method": "POST",
+        "path": "/login",
+        "window_seconds": 60,
+        "threshold": 5
+      }
+    },
+    {
+      "id": "RATE-002",
+      "description": "Burst API access volume from same client.",
+      "severity": "medium",
+      "weight": 20,
+      "default_action": "LOG_ONLY",
+      "match": {
+        "method": "GET",
+        "path_prefix": "/api/",
+        "window_seconds": 60,
+        "threshold": 12
+      }
+    },
+    {
+      "id": "RATE-003",
+      "description": "Repeated identical request fingerprint from same client.",
+      "severity": "high",
+      "weight": 30,
+      "default_action": "CHALLENGE",
+      "match": {
+        "method": "GET",
+        "path_prefix": "/",
+        "window_seconds": 60,
+        "threshold": 8,
+        "fingerprint": true
+      }
+    }
+  ]
+}

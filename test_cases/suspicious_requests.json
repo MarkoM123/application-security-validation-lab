@@ -1,0 +1,215 @@
+[
+  {
+    "id": "susp-001",
+    "method": "GET",
+    "path": "/../../etc/passwd",
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    },
+    "params": {},
+    "body": null,
+    "client_ip": "203.0.113.10",
+    "expected_action": "BLOCK",
+    "legitimate": false,
+    "notes": "Path traversal simulation."
+  },
+  {
+    "id": "susp-002",
+    "method": "GET",
+    "path": "/admin",
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    },
+    "params": {},
+    "body": null,
+    "client_ip": "203.0.113.11",
+    "expected_action": "BLOCK",
+    "legitimate": false,
+    "notes": "Admin endpoint probing."
+  },
+  {
+    "id": "susp-003",
+    "method": "POST",
+    "path": "/login",
+    "headers": {
+      "User-Agent": "sqlmap/1.7",
+      "Content-Type": "application/json"
+    },
+    "params": {},
+    "body": {
+      "username": "admin' OR 1=1 --",
+      "password": "whatever123"
+    },
+    "client_ip": "203.0.113.12",
+    "expected_action": "BLOCK",
+    "legitimate": false,
+    "notes": "Classic SQLi-like payload marker."
+  },
+  {
+    "id": "susp-004",
+    "method": "POST",
+    "path": "/search",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "application/json"
+    },
+    "params": {},
+    "body": {
+      "query": "<script>alert(1)</script>",
+      "limit": 10
+    },
+    "client_ip": "203.0.113.13",
+    "expected_action": "BLOCK",
+    "legitimate": false,
+    "notes": "Script injection marker for defensive testing."
+  },
+  {
+    "id": "susp-005",
+    "method": "POST",
+    "path": "/contact",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "application/json",
+      "X-Request-ID": "req-susp-005"
+    },
+    "params": {},
+    "body": {
+      "name": "Attacker",
+      "email": "nope@example.com",
+      "message": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+    },
+    "client_ip": "203.0.113.14",
+    "expected_action": "CHALLENGE",
+    "legitimate": false,
+    "notes": "Oversized message body."
+  },
+  {
+    "id": "susp-006",
+    "method": "POST",
+    "path": "/login",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "application/json"
+    },
+    "params": {},
+    "body": "{\"username\":\"test\",\"password\":\"x\"",
+    "client_ip": "203.0.113.15",
+    "expected_action": "BLOCK",
+    "legitimate": false,
+    "notes": "Malformed JSON request body."
+  },
+  {
+    "id": "susp-rate-1",
+    "method": "POST",
+    "path": "/login",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "application/json",
+      "X-Request-ID": "rate-1"
+    },
+    "params": {},
+    "body": {
+      "username": "demo.user",
+      "password": "wrong-password"
+    },
+    "client_ip": "203.0.113.20",
+    "expected_action": "ALLOW",
+    "legitimate": false,
+    "notes": "Repeated login attempt sequence."
+  },
+  {
+    "id": "susp-rate-2",
+    "method": "POST",
+    "path": "/login",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "application/json",
+      "X-Request-ID": "rate-2"
+    },
+    "params": {},
+    "body": {
+      "username": "demo.user",
+      "password": "wrong-password"
+    },
+    "client_ip": "203.0.113.20",
+    "expected_action": "ALLOW",
+    "legitimate": false,
+    "notes": "Repeated login attempt sequence."
+  },
+  {
+    "id": "susp-rate-3",
+    "method": "POST",
+    "path": "/login",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "application/json",
+      "X-Request-ID": "rate-3"
+    },
+    "params": {},
+    "body": {
+      "username": "demo.user",
+      "password": "wrong-password"
+    },
+    "client_ip": "203.0.113.20",
+    "expected_action": "ALLOW",
+    "legitimate": false,
+    "notes": "Repeated login attempt sequence."
+  },
+  {
+    "id": "susp-rate-4",
+    "method": "POST",
+    "path": "/login",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "application/json",
+      "X-Request-ID": "rate-4"
+    },
+    "params": {},
+    "body": {
+      "username": "demo.user",
+      "password": "wrong-password"
+    },
+    "client_ip": "203.0.113.20",
+    "expected_action": "ALLOW",
+    "legitimate": false,
+    "notes": "Repeated login attempt sequence."
+  },
+  {
+    "id": "susp-rate-5",
+    "method": "POST",
+    "path": "/login",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "application/json",
+      "X-Request-ID": "rate-5"
+    },
+    "params": {},
+    "body": {
+      "username": "demo.user",
+      "password": "wrong-password"
+    },
+    "client_ip": "203.0.113.20",
+    "expected_action": "ALLOW",
+    "legitimate": false,
+    "notes": "Repeated login attempt sequence."
+  },
+  {
+    "id": "susp-rate-6",
+    "method": "POST",
+    "path": "/login",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "application/json",
+      "X-Request-ID": "rate-6"
+    },
+    "params": {},
+    "body": {
+      "username": "demo.user",
+      "password": "wrong-password"
+    },
+    "client_ip": "203.0.113.20",
+    "expected_action": "CHALLENGE",
+    "legitimate": false,
+    "notes": "Rate threshold should trigger challenge."
+  }
+]

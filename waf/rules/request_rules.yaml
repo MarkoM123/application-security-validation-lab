@@ -1,0 +1,54 @@
+{
+  "rules": [
+    {
+      "id": "REQ-001",
+      "description": "Detect unusually large parameter sets.",
+      "severity": "medium",
+      "weight": 20,
+      "default_action": "LOG_ONLY",
+      "match": {
+        "max_params": 12
+      }
+    },
+    {
+      "id": "REQ-002",
+      "description": "Detect oversized request bodies.",
+      "severity": "medium",
+      "weight": 25,
+      "default_action": "CHALLENGE",
+      "match": {
+        "max_body_length": 1600
+      }
+    },
+    {
+      "id": "REQ-003",
+      "description": "Detect suspicious payload keyword patterns.",
+      "severity": "high",
+      "weight": 45,
+      "default_action": "BLOCK",
+      "match": {
+        "keyword_regex": "(union\\s+select|or\\s+1=1|<script|drop\\s+table|sleep\\()"
+      }
+    },
+    {
+      "id": "REQ-004",
+      "description": "Detect encoded script-like payload markers.",
+      "severity": "medium",
+      "weight": 30,
+      "default_action": "CHALLENGE",
+      "match": {
+        "encoded_regex": "(%3cscript%3e|%27%20or%20|%2f%2e%2e)"
+      }
+    },
+    {
+      "id": "REQ-005",
+      "description": "Detect malformed JSON payloads on JSON requests.",
+      "severity": "high",
+      "weight": 40,
+      "default_action": "BLOCK",
+      "match": {
+        "malformed_json": true
+      }
+    }
+  ]
+}

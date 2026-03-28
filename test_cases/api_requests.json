@@ -1,0 +1,103 @@
+[
+  {
+    "id": "api-001",
+    "method": "GET",
+    "path": "/api/profile",
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    },
+    "params": {},
+    "body": null,
+    "client_ip": "192.0.2.30",
+    "expected_action": "CHALLENGE",
+    "legitimate": false,
+    "notes": "Sensitive API access without auth."
+  },
+  {
+    "id": "api-002",
+    "method": "GET",
+    "path": "/api/orders",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Authorization": "Bearer demo-token-001"
+    },
+    "params": {
+      "order_id": "12000"
+    },
+    "body": null,
+    "client_ip": "192.0.2.31",
+    "expected_action": "CHALLENGE",
+    "legitimate": false,
+    "notes": "Out-of-range order_id."
+  },
+  {
+    "id": "api-003",
+    "method": "POST",
+    "path": "/api/orders",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Authorization": "Bearer demo-token-001",
+      "Content-Type": "application/json",
+      "X-Request-ID": "api-003"
+    },
+    "params": {},
+    "body": {
+      "order_id": 4001
+    },
+    "client_ip": "192.0.2.31",
+    "expected_action": "BLOCK",
+    "legitimate": false,
+    "notes": "Unsafe method attempt on read-only endpoint."
+  },
+  {
+    "id": "api-004",
+    "method": "GET",
+    "path": "/api/profile",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Authorization": "Bearer demo-token-001"
+    },
+    "params": {
+      "user_id": "-1"
+    },
+    "body": null,
+    "client_ip": "192.0.2.32",
+    "expected_action": "LOG_ONLY",
+    "legitimate": false,
+    "notes": "Potential profile enumeration with invalid user_id."
+  },
+  {
+    "id": "api-005",
+    "method": "GET",
+    "path": "/api/orders",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Authorization": "Bearer demo-token-001"
+    },
+    "params": {
+      "order_id": "4002"
+    },
+    "body": null,
+    "client_ip": "192.0.2.33",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Normal authorized API request."
+  },
+  {
+    "id": "api-006",
+    "method": "POST",
+    "path": "/api/update-email",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "application/json"
+    },
+    "params": {},
+    "body": {
+      "new_email": "user@example.com"
+    },
+    "client_ip": "192.0.2.34",
+    "expected_action": "CHALLENGE",
+    "legitimate": false,
+    "notes": "Missing auth on sensitive update endpoint."
+  }
+]

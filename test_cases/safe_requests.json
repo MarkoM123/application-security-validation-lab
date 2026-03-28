@@ -1,0 +1,137 @@
+[
+  {
+    "id": "safe-001",
+    "method": "GET",
+    "path": "/health",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Accept": "application/json"
+    },
+    "params": {},
+    "body": null,
+    "client_ip": "198.18.0.10",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Service health check."
+  },
+  {
+    "id": "safe-002",
+    "method": "GET",
+    "path": "/products",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Accept": "application/json"
+    },
+    "params": {},
+    "body": null,
+    "client_ip": "198.18.0.10",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Catalog listing."
+  },
+  {
+    "id": "safe-003",
+    "method": "GET",
+    "path": "/products/2",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Accept": "application/json"
+    },
+    "params": {},
+    "body": null,
+    "client_ip": "198.18.0.11",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Product details."
+  },
+  {
+    "id": "safe-004",
+    "method": "POST",
+    "path": "/search",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "application/json",
+      "X-Request-ID": "req-safe-004"
+    },
+    "params": {},
+    "body": {
+      "query": "api gateway",
+      "limit": 10
+    },
+    "client_ip": "198.18.0.12",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Normal search payload."
+  },
+  {
+    "id": "safe-005",
+    "method": "POST",
+    "path": "/contact",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "application/json",
+      "X-Request-ID": "req-safe-005"
+    },
+    "params": {},
+    "body": {
+      "name": "Alex",
+      "email": "alex@example.com",
+      "message": "Need pricing details for enterprise plan."
+    },
+    "client_ip": "198.18.0.13",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Benign contact submission."
+  },
+  {
+    "id": "safe-006",
+    "method": "GET",
+    "path": "/api/profile",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Authorization": "Bearer demo-token-001"
+    },
+    "params": {},
+    "body": null,
+    "client_ip": "198.18.0.14",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Authorized profile lookup."
+  },
+  {
+    "id": "safe-007",
+    "method": "GET",
+    "path": "/api/orders",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Authorization": "Bearer demo-token-001"
+    },
+    "params": {
+      "order_id": "4001"
+    },
+    "body": null,
+    "client_ip": "198.18.0.14",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Authorized order check."
+  },
+  {
+    "id": "safe-008",
+    "method": "POST",
+    "path": "/api/update-email",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "application/json",
+      "Authorization": "Bearer demo-token-001",
+      "X-Request-ID": "req-safe-008"
+    },
+    "params": {},
+    "body": {
+      "new_email": "new.address@example.com"
+    },
+    "client_ip": "198.18.0.14",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Authorized profile update."
+  }
+]

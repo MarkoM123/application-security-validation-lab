@@ -1,0 +1,44 @@
+{
+  "rules": [
+    {
+      "id": "PATH-001",
+      "description": "Detect access attempts to admin-style paths.",
+      "severity": "high",
+      "weight": 45,
+      "default_action": "BLOCK",
+      "match": {
+        "path_regex": "/(admin|wp-admin|phpmyadmin)(/|$)"
+      }
+    },
+    {
+      "id": "PATH-002",
+      "description": "Detect path traversal-like patterns.",
+      "severity": "high",
+      "weight": 50,
+      "default_action": "BLOCK",
+      "match": {
+        "path_regex": "(\\.\\./|%2e%2e%2f|%2fetc%2fpasswd)"
+      }
+    },
+    {
+      "id": "PATH-003",
+      "description": "Block hidden route and source control metadata access.",
+      "severity": "high",
+      "weight": 40,
+      "default_action": "BLOCK",
+      "match": {
+        "path_regex": "/(\\.git|\\.env|\\.ssh|\\.svn)"
+      }
+    },
+    {
+      "id": "PATH-004",
+      "description": "Log unusual debug endpoint probing.",
+      "severity": "medium",
+      "weight": 20,
+      "default_action": "LOG_ONLY",
+      "match": {
+        "path_contains": ["/debug", "/internal", "/actuator"]
+      }
+    }
+  ]
+}

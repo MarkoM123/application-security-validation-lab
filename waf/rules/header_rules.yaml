@@ -1,0 +1,49 @@
+{
+  "rules": [
+    {
+      "id": "HDR-001",
+      "description": "Flag suspicious scanner user-agents.",
+      "severity": "medium",
+      "weight": 30,
+      "default_action": "CHALLENGE",
+      "match": {
+        "user_agent_regex": "(sqlmap|nikto|acunetix|masscan|zgrab)"
+      }
+    },
+    {
+      "id": "HDR-002",
+      "description": "Log missing request correlation header for POST traffic.",
+      "severity": "low",
+      "weight": 10,
+      "default_action": "LOG_ONLY",
+      "methods": ["POST"],
+      "match": {
+        "require_header": "X-Request-ID"
+      }
+    },
+    {
+      "id": "HDR-003",
+      "description": "Log JSON endpoint requests that do not send application/json.",
+      "severity": "medium",
+      "weight": 20,
+      "default_action": "LOG_ONLY",
+      "methods": ["POST", "PUT", "PATCH"],
+      "match": {
+        "content_type_required_prefix": "application/json",
+        "paths": ["/login", "/search", "/contact", "/api/update-email"]
+      }
+    },
+    {
+      "id": "HDR-004",
+      "description": "Flag suspicious host override headers.",
+      "severity": "medium",
+      "weight": 25,
+      "default_action": "CHALLENGE",
+      "match": {
+        "header_regex": {
+          "x-forwarded-host": "(localhost|127\\.0\\.0\\.1|internal)"
+        }
+      }
+    }
+  ]
+}

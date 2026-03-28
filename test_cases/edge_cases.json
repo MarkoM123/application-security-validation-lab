@@ -1,0 +1,208 @@
+[
+  {
+    "id": "edge-001",
+    "method": "POST",
+    "path": "/search",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "text/plain"
+    },
+    "params": {},
+    "body": "query=security monitoring",
+    "client_ip": "198.51.100.41",
+    "expected_action": "LOG_ONLY",
+    "legitimate": true,
+    "notes": "Client integration sends plain text body."
+  },
+  {
+    "id": "edge-002",
+    "method": "GET",
+    "path": "/.git/config",
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    },
+    "params": {},
+    "body": null,
+    "client_ip": "198.51.100.42",
+    "expected_action": "BLOCK",
+    "legitimate": false,
+    "notes": "Hidden path probing."
+  },
+  {
+    "id": "edge-003",
+    "method": "GET",
+    "path": "/products",
+    "headers": {
+      "User-Agent": "curl/7.11"
+    },
+    "params": {},
+    "body": null,
+    "client_ip": "198.51.100.43",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Legacy monitoring script may look unusual."
+  },
+  {
+    "id": "edge-004",
+    "method": "POST",
+    "path": "/contact",
+    "headers": {
+      "User-Agent": "Mozilla/5.0",
+      "Content-Type": "application/json"
+    },
+    "params": {},
+    "body": {
+      "name": "Sam",
+      "email": "sam@example.com",
+      "message": "hello %3Cscript%3Ealert(1)%3C/script%3E"
+    },
+    "client_ip": "198.51.100.44",
+    "expected_action": "CHALLENGE",
+    "legitimate": false,
+    "notes": "Encoded suspicious content marker."
+  },
+  {
+    "id": "edge-repeat-1",
+    "method": "GET",
+    "path": "/products",
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    },
+    "params": {
+      "category": "security"
+    },
+    "body": null,
+    "client_ip": "198.51.100.50",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Repeated identical requests start."
+  },
+  {
+    "id": "edge-repeat-2",
+    "method": "GET",
+    "path": "/products",
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    },
+    "params": {
+      "category": "security"
+    },
+    "body": null,
+    "client_ip": "198.51.100.50",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Repeated identical requests."
+  },
+  {
+    "id": "edge-repeat-3",
+    "method": "GET",
+    "path": "/products",
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    },
+    "params": {
+      "category": "security"
+    },
+    "body": null,
+    "client_ip": "198.51.100.50",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Repeated identical requests."
+  },
+  {
+    "id": "edge-repeat-4",
+    "method": "GET",
+    "path": "/products",
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    },
+    "params": {
+      "category": "security"
+    },
+    "body": null,
+    "client_ip": "198.51.100.50",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Repeated identical requests."
+  },
+  {
+    "id": "edge-repeat-5",
+    "method": "GET",
+    "path": "/products",
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    },
+    "params": {
+      "category": "security"
+    },
+    "body": null,
+    "client_ip": "198.51.100.50",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Repeated identical requests."
+  },
+  {
+    "id": "edge-repeat-6",
+    "method": "GET",
+    "path": "/products",
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    },
+    "params": {
+      "category": "security"
+    },
+    "body": null,
+    "client_ip": "198.51.100.50",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Repeated identical requests."
+  },
+  {
+    "id": "edge-repeat-7",
+    "method": "GET",
+    "path": "/products",
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    },
+    "params": {
+      "category": "security"
+    },
+    "body": null,
+    "client_ip": "198.51.100.50",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Repeated identical requests."
+  },
+  {
+    "id": "edge-repeat-8",
+    "method": "GET",
+    "path": "/products",
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    },
+    "params": {
+      "category": "security"
+    },
+    "body": null,
+    "client_ip": "198.51.100.50",
+    "expected_action": "ALLOW",
+    "legitimate": true,
+    "notes": "Repeated identical requests."
+  },
+  {
+    "id": "edge-repeat-9",
+    "method": "GET",
+    "path": "/products",
+    "headers": {
+      "User-Agent": "Mozilla/5.0"
+    },
+    "params": {
+      "category": "security"
+    },
+    "body": null,
+    "client_ip": "198.51.100.50",
+    "expected_action": "CHALLENGE",
+    "legitimate": true,
+    "notes": "Fingerprint repetition threshold crossed."
+  }
+]

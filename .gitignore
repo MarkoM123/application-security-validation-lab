@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Runtime outputs
+reports/*.json
+reports/*_generated.md
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
